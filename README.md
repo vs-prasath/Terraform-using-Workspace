@@ -30,6 +30,32 @@ Terraform/
 - Uses **Terraform Workspaces** to isolate state between `dev`, `qa`, and `prod` environments
 - Environment-specific values are managed via separate `.tfvars` files
 - Supports multi-instance provisioning using `for_each`
+- Dynamically sizes instances based on the active workspace (see below)
+
+## 🔀 Workspace-Based Instance Sizing
+
+The instance type is conditionally set based on the current Terraform workspace, so `prod` automatically gets a larger instance size than `dev` and `qa`:
+
+```hcl
+resource "aws_instance" "Terraform" {
+  ami           = var.ami_ids
+  instance_type = terraform.workspace == "prod" ? "t3.medium" : "t3.micro"
+
+  tags = {
+    Name = "${var.name}-${terraform.workspace}"
+  }
+}
+```
+
+- **dev / qa** → `t3.micro`
+- **prod** → `t3.medium`
+
+This was verified by switching workspaces and applying:
+```bash
+terraform workspace select prod
+terraform apply
+```
+Result: `server1-prod` was resized from `t3.micro` to `t3.medium`, while `server1-dev` and `server1-qa` remained on `t3.micro`, confirmed in the AWS EC2 console.
 
 ## 🛠️ Prerequisites
 
