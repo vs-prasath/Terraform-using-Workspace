@@ -4,25 +4,24 @@ This project provisions AWS EC2 infrastructure using **Terraform Workspaces** to
 
 ## 📁 Project Structure
 
-```
 Terraform/
 ├── dev/
-│   ├── terraform.tfvars
-│   └── ...
+│ ├── terraform.tfvars
+│ └── ...
 ├── prod/
-│   ├── terraform.tfvars
-│   └── ...
+│ ├── terraform.tfvars
+│ └── ...
 ├── qa/
-│   ├── terraform.tfvars
-│   └── ...
+│ ├── terraform.tfvars
+│ └── ...
 ├── workspace-demo/
-│   ├── ec2.tf
-│   ├── provider.tf
-│   ├── output.tf
-│   ├── Variable.tf
-│   └── terraform.tfvars
+│ ├── ec2.tf
+│ ├── provider.tf
+│ ├── output.tf
+│ ├── Variable.tf
+│ └── terraform.tfvars
 └── README.md
-```
+
 
 ## 🚀 What This Project Does
 
